@@ -128,6 +128,27 @@ reveals.forEach((reveal) => {
   observer.observe(reveal);
 });
 
+const projectToggle = document.getElementById("projectToggle");
+
+if (projectToggle) {
+  const extraProjects = document.querySelectorAll(".project-extra");
+  const projectToggleLabel = projectToggle.querySelector("span");
+  const projectToggleIcon = projectToggle.querySelector("i");
+
+  projectToggle.addEventListener("click", () => {
+    const isExpanded = projectToggle.getAttribute("aria-expanded") === "true";
+
+    extraProjects.forEach((project) => {
+      project.hidden = isExpanded;
+    });
+
+    projectToggle.setAttribute("aria-expanded", String(!isExpanded));
+    projectToggleLabel.textContent = isExpanded ? "Show More Projects" : "Show Less Projects";
+    projectToggleIcon.classList.toggle("fa-chevron-down", isExpanded);
+    projectToggleIcon.classList.toggle("fa-chevron-up", !isExpanded);
+  });
+}
+
 
 /* =========================================================
    BACK TO TOP
@@ -159,25 +180,80 @@ backTop.addEventListener("click", () => {
    CONTACT FORM
 ========================================================= */
 
-function sendMsg(btn) {
+const EMAILJS_PUBLIC_KEY = "T9PfmZVmvknWF36wr";
+const EMAILJS_SERVICE_ID = "service_8587nal";
+const EMAILJS_TEMPLATE_ID = "template_s1hugmq";
+const contactForm = document.getElementById("contactForm");
 
-  const name = document.getElementById("contactName").value.trim();
-  const email = document.getElementById("contactEmail").value.trim();
-  const message = document.getElementById("contactMessage").value.trim();
+function setContactFormStatus(message, type) {
+  const status = document.getElementById("contactFormStatus");
+  status.textContent = message;
+  status.classList.toggle("is-error", type === "error");
+  status.classList.toggle("is-success", type === "success");
+  status.hidden = false;
+}
 
-  if (!name || !email || !message) {
-    alert("Please fill in all fields before sending your message.");
-    return;
-  }
+if (contactForm) {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  const subject = encodeURIComponent("Portfolio Contact Message");
-  const body = encodeURIComponent(
-    "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
-  );
+    const nameInput = document.getElementById("contactName");
+    const emailInput = document.getElementById("contactEmail");
+    const messageInput = document.getElementById("contactMessage");
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const message = messageInput.value.trim();
 
-  window.location.href =
-    "mailto:maddhi.indu@gmail.com?subject=" + subject + "&body=" + body;
+    if (!contactForm.reportValidity()) {
+      setContactFormStatus("Please check the required fields and enter a valid email address.", "error");
+      return;
+    }
 
+    if (!name || !email || !message) {
+      setContactFormStatus("Please fill in all fields before sending your message.", "error");
+      return;
+    }
+
+    if (
+      EMAILJS_PUBLIC_KEY.startsWith("YOUR_") ||
+      EMAILJS_SERVICE_ID.startsWith("YOUR_") ||
+      EMAILJS_TEMPLATE_ID.startsWith("YOUR_")
+    ) {
+      setContactFormStatus("Email service is not configured yet. Add your EmailJS credentials in script.js.", "error");
+      return;
+    }
+
+    if (!window.emailjs) {
+      setContactFormStatus("Email service could not be loaded. Please try again later.", "error");
+      return;
+    }
+
+    const originalButtonContent = submitButton.innerHTML;
+    submitButton.disabled = true;
+    submitButton.setAttribute("aria-busy", "true");
+    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2" aria-hidden="true"></i><span>Sending...</span>';
+    setContactFormStatus("Sending your message...", "sending");
+
+    try {
+      window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name: name,
+        reply_to: email,
+        message: message
+      });
+
+      contactForm.reset();
+      setContactFormStatus("Your message was sent successfully. Thank you!", "success");
+    } catch (error) {
+      console.error("EmailJS contact form submission failed:", error);
+      setContactFormStatus("Sorry, your message could not be sent. Please try again later.", "error");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.removeAttribute("aria-busy");
+      submitButton.innerHTML = originalButtonContent;
+    }
+  });
 }
 
 
