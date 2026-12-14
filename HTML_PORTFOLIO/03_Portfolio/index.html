@@ -118,7 +118,7 @@
                     <div class="profile-outer mx-auto">
 
                         <img
-                            src="Assests/Profile1.jpeg"
+                            src="Assests/hero-portrait.png"
                             alt="M Indu"
                             class="profile-img"
                         >
@@ -500,7 +500,7 @@
 
             </div>
 
-            <div class="row g-4 mt-2">
+            <div class="row g-4 mt-2" id="projectGrid">
 
                 <!-- PROJECT 1 -->
                 <div class="col-md-6 col-lg-4 reveal">
@@ -508,7 +508,7 @@
                     <div class="project-card">
 
                         <div class="project-image-wrap">
-                            <img src="Assests/Projects/FlowSuite.png" alt="FlowSuite multi-tenant SaaS workspace platform" class="project-img">
+                            <img src="Assests/Projects/FLOWSUIT.webp" alt="FlowSuite multi-tenant SaaS workspace platform" class="project-img">
                         </div>
 
                         <p class="project-year">Full Stack Project · Ongoing</p>
@@ -545,7 +545,7 @@
                     <div class="project-card">
 
                         <div class="project-image-wrap">
-                            <img src="Assests/Projects/Netflix.png" alt="Spotify AI DJ Studio collaborative watch platform" class="project-img">
+                            <img src="Assests/Projects/SPOTIFY_ui.jpeg" alt="Spotify AI DJ Studio collaborative watch platform" class="project-img">
                         </div>
 
                         <p class="project-year">Full Stack Project · Ongoing</p>
@@ -553,8 +553,8 @@
                         <h4 class="project-name">SPOTIFY – AI DJ STUDIO</h4>
 
                         <p class="project-desc">
-                            A synchronized video streaming and social watch
-                            platform with collaborative watch rooms, real-time
+                            A synchronized Music streaming and social
+                            platform with collaborative music rooms, real-time
                             chat, participant presence, synchronized playback,
                             AI-powered contextual Q&A and personalized content
                             recommendations.
@@ -580,7 +580,7 @@
                     <div class="project-card">
 
                         <div class="project-image-wrap">
-                            <img src="Assests/Projects/MedCore.png" alt="MedCore hospital management system" class="project-img">
+                            <img src="Assests/Projects/MedCore.jpeg" alt="MedCore hospital management system" class="project-img">
                         </div>
 
                         <p class="project-year">Full Stack Project</p>
@@ -609,7 +609,7 @@
                 </div>
 
                 <!-- PROJECT 4 -->
-                <div class="col-md-6 col-lg-4 reveal">
+                <div class="col-md-6 col-lg-4 reveal project-extra" hidden>
 
                     <div class="project-card">
 
@@ -641,7 +641,7 @@
                 </div>
 
                 <!-- PROJECT 5 -->
-                <div class="col-md-6 col-lg-4 reveal">
+                <div class="col-md-6 col-lg-4 reveal project-extra" hidden>
 
                     <div class="project-card">
 
@@ -673,7 +673,7 @@
                 </div>
 
                 <!-- PROJECT 6 -->
-                <div class="col-md-6 col-lg-4 reveal">
+                <div class="col-md-6 col-lg-4 reveal project-extra" hidden>
 
                     <div class="project-card">
 
@@ -703,7 +703,7 @@
                 </div>
 
                 <!-- PROJECT 7 -->
-                <div class="col-md-6 col-lg-4 reveal">
+                <div class="col-md-6 col-lg-4 reveal project-extra" hidden>
 
                     <div class="project-card">
 
@@ -734,7 +734,7 @@
                 </div>
 
                 <!-- PROJECT 8 -->
-                <div class="col-md-6 col-lg-4 reveal">
+                <div class="col-md-6 col-lg-4 reveal project-extra" hidden>
 
                     <div class="project-card">
 
@@ -766,7 +766,7 @@
                 </div>
 
                 <!-- PROJECT 9 -->
-                <div class="col-md-6 col-lg-4 reveal">
+                <div class="col-md-6 col-lg-4 reveal project-extra" hidden>
 
                     <div class="project-card">
 
@@ -796,6 +796,19 @@
 
                 </div>
 
+            </div>
+
+            <div class="text-center mt-4">
+                <button
+                    class="btn-outline-custom projects-toggle"
+                    id="projectToggle"
+                    type="button"
+                    aria-controls="projectGrid"
+                    aria-expanded="false"
+                >
+                    <i class="fas fa-chevron-down me-2" aria-hidden="true"></i>
+                    <span>Show More Projects</span>
+                </button>
             </div>
 
         </div>
@@ -912,8 +925,9 @@
                         </a>
 
                         <div>
-                            <p class="cert-name">Web Development Internship Certificate</p>
+                            <p class="cert-name">Web Development Internship</p>
                             <p class="cert-org">EWB · 2026</p>
+                            <p class="cert-desc">Completed a one-month internship in web development and JavaScript, including a real-world project.</p>
                         </div>
 
                     </div>
@@ -930,8 +944,9 @@
                         </a>
 
                         <div>
-                            <p class="cert-name">Full Stack Development Certificate</p>
+                            <p class="cert-name">Full Stack Development</p>
                             <p class="cert-org">Digital Shakha, Bhilai · 2022</p>
+                            <p class="cert-desc">Completed hands-on web development training focused on building practical development skills.</p>
                         </div>
 
                     </div>
@@ -950,6 +965,7 @@
                         <div>
                             <p class="cert-name">SOAR – AI to be Aware</p>
                             <p class="cert-org">Microsoft & NCVET / Skill India · 2026</p>
+                            <p class="cert-desc">Earned an NSQF Level 2 skill competency certificate after 20 hours of AI awareness training.</p>
                         </div>
 
                     </div>
@@ -968,6 +984,7 @@
                         <div>
                             <p class="cert-name">Next Generation Trends in AI and Scientific Computing</p>
                             <p class="cert-org">NIT Raipur · 2026</p>
+                            <p class="cert-desc">Recognized for participating in a session on the India AI Impact Summit and Digital India initiatives.</p>
                         </div>
 
                     </div>
@@ -1068,47 +1085,49 @@
 
                         <h4>Send a Message</h4>
 
-                        <div class="mb-3">
-                            <input
-                                type="text"
-                                class="form-control"
-                                placeholder="Your Name"
-                                aria-label="Your Name"
-                                id="contactName"
-                                required
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Your Name"
+                                    aria-label="Your Name"
+                                    id="contactName"
+                                    required
+                                >
+                            </div>
+
+                            <div class="mb-3">
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    placeholder="Your Email"
+                                    aria-label="Your Email"
+                                    id="contactEmail"
+                                    required
+                                >
+                            </div>
+
+                            <div class="mb-3">
+                                <textarea
+                                    class="form-control"
+                                    rows="4"
+                                    placeholder="Your Message"
+                                    aria-label="Your Message"
+                                    id="contactMessage"
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <button
+                                class="btn-primary-custom w-100"
+                                type="submit"
                             >
-                        </div>
-
-                        <div class="mb-3">
-                            <input
-                                type="email"
-                                class="form-control"
-                                placeholder="Your Email"
-                                aria-label="Your Email"
-                                id="contactEmail"
-                                required
-                            >
-                        </div>
-
-                        <div class="mb-3">
-                            <textarea
-                                class="form-control"
-                                rows="4"
-                                placeholder="Your Message"
-                                aria-label="Your Message"
-                                id="contactMessage"
-                                required
-                            ></textarea>
-                        </div>
-
-                        <button
-                            class="btn-primary-custom w-100"
-                            onclick="sendMsg(this)"
-                            type="button"
-                        >
-                            <i class="fas fa-paper-plane me-2"></i>
-                            Send Message
-                        </button>
+                                <i class="fas fa-paper-plane me-2"></i>
+                                <span>Send Message</span>
+                            </button>
+                            <p id="contactFormStatus" class="contact-form-status" role="status" aria-live="polite" hidden></p>
+                        </form>
 
                     </div>
 
@@ -1138,6 +1157,9 @@
 
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- EmailJS Browser SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 
     <!-- Custom JavaScript -->
     <script src="script.js"></script>
